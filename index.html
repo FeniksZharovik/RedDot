@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b0d12" />
+    <title>PitWall — Pembanding Rute</title>
+    <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.css" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div id="map"></div>
+
+    <aside id="panel">
+      <header>
+        <strong><i></i>PITWALL</strong>
+        <button id="collapse" class="ghost" aria-label="Buka atau tutup panel">▾</button>
+      </header>
+      <div id="body">
+        <section data-view="home">
+          <label for="code">Kode rute</label>
+          <input id="code" placeholder="mis. KANTOR-PAGI" maxlength="30" autocomplete="off" />
+          <div id="matches"></div>
+          <button id="newRoute" class="primary">Buat rute baru</button>
+          <div class="row">
+            <button id="export" class="ghost">Ekspor data</button>
+            <label class="ghost file"
+              >Impor data<input id="import" type="file" accept=".json,application/json" hidden
+            /></label>
+          </div>
+        </section>
+
+        <section data-view="edit" hidden>
+          <h2 id="editTitle"></h2>
+          <input id="search" placeholder="Cari alamat atau tempat…" autocomplete="off" />
+          <div id="results" class="list"></div>
+          <p class="hint">
+            Ketukan pertama = START, kedua = FINISH. Titik berikutnya menjadi FINISH baru dan yang
+            lama jadi batas sektor.
+          </p>
+          <ol id="points" class="list"></ol>
+          <div id="options" class="list"></div>
+          <p id="planInfo" class="hint"></p>
+          <div class="row">
+            <button data-go="home" class="ghost">Batal</button>
+            <button id="useHere" class="ghost">+ Posisi saya</button>
+            <button id="saveRoute" class="primary" disabled>Simpan</button>
+          </div>
+        </section>
+
+        <section data-view="ready" hidden>
+          <h2 id="readyTitle"></h2>
+          <p id="readyInfo" class="hint"></p>
+          <ol id="readyPoints" class="list"></ol>
+          <button id="startGps" class="primary">▶ Mulai dengan GPS</button>
+          <div class="row">
+            <select id="simSpeed" aria-label="Percepatan simulasi">
+              <option value="1">Simulasi 1×</option>
+              <option value="5" selected>Simulasi 5×</option>
+              <option value="20">Simulasi 20×</option>
+            </select>
+            <button id="startSim" class="ghost">Jalankan simulasi</button>
+          </div>
+          <button id="compare" class="ghost">🏁 Bandingkan perjalanan</button>
+          <button data-go="home" class="ghost">← Kembali</button>
+        </section>
+
+        <section data-view="run" hidden>
+          <div id="flag" class="flag">SIAP</div>
+          <div id="clock" class="clock">0:00.000</div>
+          <dl class="stats">
+            <div>
+              <dt>km/jam</dt>
+              <dd id="kmh">0</dd>
+            </div>
+            <div>
+              <dt>km</dt>
+              <dd id="km">0.00</dd>
+            </div>
+            <div>
+              <dt>penalti</dt>
+              <dd id="pen">0.0s</dd>
+            </div>
+            <div>
+              <dt>stop</dt>
+              <dd id="stops">0</dd>
+            </div>
+          </dl>
+          <div id="sectors" class="sectors"></div>
+          <p id="eta" class="verdict" hidden></p>
+          <p id="runInfo" class="hint"></p>
+          <div class="row">
+            <button id="follow" class="ghost">Kunci kamera: ON</button>
+            <button id="stopRun" class="danger">Batalkan</button>
+          </div>
+        </section>
+
+        <section data-view="compare" hidden>
+          <h2 id="cmpTitle"></h2>
+          <div id="verdict" class="verdict"></div>
+          <ol id="tower" class="tower"></ol>
+          <div class="row">
+            <button id="replay" class="primary">▶ Replay balapan</button>
+            <select id="replaySpeed" aria-label="Kecepatan replay">
+              <option value="10">10×</option>
+              <option value="30" selected>30×</option>
+              <option value="90">90×</option>
+            </select>
+          </div>
+          <input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Posisi replay" />
+          <div id="replayTime" class="hint"></div>
+          <button id="backReady" class="ghost">← Kembali</button>
+        </section>
+      </div>
+    </aside>
+
+    <div id="toast" role="status"></div>
+
+    <script src="https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.js"></script>
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>
