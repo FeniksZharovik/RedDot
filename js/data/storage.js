@@ -1,10 +1,16 @@
-const KEY = 'pitwall.v1';
-const ACTIVE_KEY = 'pitwall.active';
+const KEY = 'reddot.v1';
+const ACTIVE_KEY = 'reddot.active';
+const LEGACY_KEY = 'pitwall.v1'; // nama proyek lama, agar data tidak hilang
 const COLLECTIONS = ['routes', 'runs'];
 
 function load() {
   try {
-    return JSON.parse(localStorage.getItem(KEY)) || { routes: [], runs: [] };
+    return (
+      JSON.parse(localStorage.getItem(KEY) ?? localStorage.getItem(LEGACY_KEY)) || {
+        routes: [],
+        runs: [],
+      }
+    );
   } catch {
     return { routes: [], runs: [] };
   }

@@ -38,7 +38,7 @@ function createRoute() {
 
 function download() {
   const url = URL.createObjectURL(new Blob([exportData()], { type: 'application/json' }));
-  el('a', { href: url, download: 'pitwall-data.json' }).click();
+  el('a', { href: url, download: 'reddot-data.json' }).click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 

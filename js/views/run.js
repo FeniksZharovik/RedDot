@@ -21,7 +21,7 @@ const TRAIL_REDRAW_MS = 950;
 const HUD_REFRESH_MS = 100;
 const BACKUP_MS = 3000;
 // Dipegang selama merekam, agar tab lain tidak menganggap perjalanan ini terputus.
-export const RECORDING_LOCK = 'pitwall-recording';
+export const RECORDING_LOCK = 'reddot-recording';
 
 let session = null;
 let followCamera = true;
