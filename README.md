@@ -1,6 +1,6 @@
 # RedDot
 
-Simulasi dan pembanding perjalanan bergaya F1. HTML, CSS, dan JavaScript tanpa proses build.
+Simulasi dan pembanding perjalanan. HTML, CSS, dan JavaScript tanpa proses build.
 
 ## Menjalankan
 
