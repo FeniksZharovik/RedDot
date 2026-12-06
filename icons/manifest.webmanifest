@@ -1,0 +1,15 @@
+{
+  "name": "RedDot",
+  "short_name": "RedDot",
+  "description": "Simulasi dan pembanding perjalanan bergaya F1",
+  "lang": "id",
+  "start_url": "../",
+  "scope": "../",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b0d12",
+  "theme_color": "#0b0d12",
+  "icons": [
+    { "src": "favicon-32.png", "sizes": "32x32", "type": "image/png" }
+  ]
+}
