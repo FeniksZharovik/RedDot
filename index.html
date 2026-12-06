@@ -18,6 +18,8 @@
       </header>
       <div id="body">
         <section data-view="home">
+          <button id="login" class="ghost" disabled>Masuk dengan Google</button>
+          <p id="syncStatus" class="hint">Memuat cloud…</p>
           <label for="code">Kode rute</label>
           <input id="code" placeholder="mis. KANTOR-PAGI" maxlength="30" autocomplete="off" />
           <div id="matches"></div>
@@ -39,6 +41,7 @@
             lama jadi batas sektor.
           </p>
           <ol id="points" class="list"></ol>
+          <p class="hint">Jika sudah masuk, rute ini terlihat oleh semua pengguna yang login.</p>
           <div id="options" class="list"></div>
           <p id="planInfo" class="hint"></p>
           <div class="row">

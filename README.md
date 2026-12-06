@@ -21,6 +21,12 @@ GPS di HP membutuhkan HTTPS (mis. GitHub Pages atau Cloudflare Pages).
 
 Ambang penalti dan radius titik ada di `js/config.js`.
 
+## Cloud (opsional)
+
+Setelah masuk dengan Google, data disinkronkan ke Firestore: rute dibagikan ke semua pengguna
+yang login, hasil perjalanan pribadi. Konfigurasi ada di `js/config.js`, aturan akses di
+`firestore.rules` (tempel di Firebase Console, tab Rules).
+
 ## Layanan
 
 OpenFreeMap (peta), Photon (pencarian), OSRM FOSSGIS (garis jalan). Semuanya tanpa API key,
