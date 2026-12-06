@@ -37,8 +37,9 @@
           <input id="search" placeholder="Cari alamat atau tempat…" autocomplete="off" />
           <div id="results" class="list"></div>
           <p class="hint">
-            Ketukan pertama = START, kedua = FINISH. Titik berikutnya menjadi FINISH baru dan yang
-            lama jadi batas sektor.
+            Ketuk peta atau cari alamat. Di HP, geser peta sampai crosshair tepat di lokasi lalu
+            tekan "Tambah titik". Titik pertama = START, kedua = FINISH, berikutnya menjadi FINISH
+            baru dan yang lama jadi batas sektor.
           </p>
           <ol id="points" class="list"></ol>
           <p class="hint">Jika sudah masuk, rute ini terlihat oleh semua pengguna yang login.</p>
@@ -54,6 +55,10 @@
         <section data-view="ready" hidden>
           <h2 id="readyTitle"></h2>
           <p id="readyInfo" class="hint"></p>
+          <select id="direction" aria-label="Arah perjalanan">
+            <option value="0"></option>
+            <option value="1"></option>
+          </select>
           <ol id="readyPoints" class="list"></ol>
           <button id="startGps" class="primary">▶ Mulai dengan GPS</button>
           <div class="row">
@@ -100,6 +105,7 @@
 
         <section data-view="compare" hidden>
           <h2 id="cmpTitle"></h2>
+          <button id="cmpDirection" class="ghost"></button>
           <div id="verdict" class="verdict"></div>
           <ol id="tower" class="tower"></ol>
           <div class="row">
@@ -117,6 +123,8 @@
       </div>
     </aside>
 
+    <div id="crosshair" aria-hidden="true"></div>
+    <button id="addCenter" class="primary">📍 Tambah titik di sini</button>
     <div id="toast" role="status"></div>
 
     <script src="https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.js"></script>

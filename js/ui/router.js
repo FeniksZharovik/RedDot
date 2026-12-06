@@ -13,6 +13,7 @@ export const currentView = () => current;
 export function navigate(name, arg) {
   views.get(current)?.leave?.();
   current = name;
+  document.body.dataset.view = name;
   for (const section of document.querySelectorAll('[data-view]')) {
     section.hidden = section.dataset.view !== name;
   }

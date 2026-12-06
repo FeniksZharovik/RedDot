@@ -1,6 +1,7 @@
 import { RUN_COLORS } from '../config.js';
 import { formatKm, formatTime } from '../core/format.js';
 import { positionAt } from '../core/geo.js';
+import { orient, sameDirection } from '../core/route.js';
 import { rankRuns, sectorClass, sectorStats } from '../core/ranking.js';
 import { getRuns, removeRun } from '../data/storage.js';
 import { $, el } from '../ui/dom.js';
@@ -15,6 +16,7 @@ const colorOf = (index) => RUN_COLORS[index % RUN_COLORS.length];
 const seconds = (ms) => (ms / 1000).toFixed(3);
 
 function verdict(ranked) {
+  if (!ranked.length) return 'Belum ada run untuk arah ini.';
   const [winner, second] = ranked.filter((run) => run.complete);
   if (!winner) return 'Belum ada run yang mencapai finish.';
   const gap = second
@@ -115,10 +117,13 @@ function createGhosts(ranked) {
 
 function enter(selected) {
   route = selected;
-  const ranked = rankRuns(getRuns(route.id));
+  const ranked = rankRuns(getRuns(route.id).filter((run) => sameDirection(run, route)));
   const stats = sectorStats(ranked, route.points.length - 1);
 
   $('cmpTitle').textContent = `${route.code} · Klasemen`;
+  $('cmpDirection').textContent = route.reverse
+    ? 'Arah: Balik — ketuk untuk lihat Maju'
+    : 'Arah: Maju — ketuk untuk lihat Balik';
   $('verdict').textContent = verdict(ranked);
   $('tower').replaceChildren(...ranked.map((run, i) => towerRow(run, i, ranked[0], stats)));
 
@@ -148,5 +153,6 @@ export function initCompare() {
     pause();
     setTime((target.value / 1000) * replay.duration);
   };
+  $('cmpDirection').onclick = () => navigate('compare', orient(route, !route.reverse));
   $('backReady').onclick = () => navigate('ready', route);
 }

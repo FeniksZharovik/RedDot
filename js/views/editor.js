@@ -105,6 +105,13 @@ function addPoint({ lng, lat, name }) {
   render();
 }
 
+// Di HP: titik diambil dari crosshair, bukan dari ketukan, agar tidak terhalang jari dan panel.
+function addAtCrosshair() {
+  const box = $('crosshair').getBoundingClientRect();
+  const { lng, lat } = map.unproject([box.left + box.width / 2, box.top + box.height / 2]);
+  addPoint({ lng, lat });
+}
+
 function resetSearch() {
   clearTimeout(searchTimer);
   searchAbort?.abort();
@@ -196,5 +203,6 @@ export function initEditor() {
   });
   $('search').oninput = onSearchInput;
   $('useHere').onclick = addCurrentPosition;
+  $('addCenter').onclick = addAtCrosshair;
   $('saveRoute').onclick = saveRoute;
 }

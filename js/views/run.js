@@ -1,6 +1,7 @@
 import { ACCENT, MUTED, TRACKING } from '../config.js';
 import { formatEta, formatKm, formatTime } from '../core/format.js';
 import { distance, toCoord } from '../core/geo.js';
+import { sameDirection } from '../core/route.js';
 import { Tracker } from '../core/tracker.js';
 import { addRun, clearActiveRun, getRuns, saveActiveRun } from '../data/storage.js';
 import { startGps } from '../recording/gps.js';
@@ -116,6 +117,7 @@ function buildRun() {
     routeId: route.id,
     name,
     sim: simulate,
+    reverse: Boolean(route.reverse),
     created: Date.now(),
     ...tracker.result(source.now()),
   };
@@ -156,13 +158,18 @@ function holdRecordingLock() {
   return release;
 }
 
+function runName(route, simulate) {
+  const count = getRuns(route.id).filter((run) => sameDirection(run, route)).length;
+  return `${simulate ? 'SIM' : 'RUN'}${route.reverse ? ' BALIK' : ''} ${count + 1}`;
+}
+
 function enter({ route, simulate, speedUp }) {
   const start = toCoord(route.points[0]);
   const marker = createMarker('car', start);
 
   session = {
     id: crypto.randomUUID(),
-    name: `${simulate ? 'SIM' : 'RUN'} ${getRuns(route.id).length + 1}`,
+    name: runName(route, simulate),
     route,
     simulate,
     tracker: null,

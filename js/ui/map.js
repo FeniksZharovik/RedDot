@@ -58,15 +58,22 @@ export function drawPins(points) {
 
 export const routeLine = (route) => route.line || route.points.map(toCoord);
 
+const panel = document.getElementById('panel');
+
+// Tinggi panel dipakai CSS (atribusi peta, crosshair) dan perhitungan padding.
+const publishPanelSize = () =>
+  document.documentElement.style.setProperty('--panel-h', `${panel.offsetHeight}px`);
+
 export function fitTo(coords) {
   if (!coords.length) return;
   const bounds = coords.reduce(
     (box, coord) => box.extend(coord),
     new maplibregl.LngLatBounds(coords[0], coords[0]),
   );
+  const { right, height } = panel.getBoundingClientRect();
   const padding = isMobile()
-    ? { top: 50, left: 40, right: 40, bottom: window.innerHeight * 0.58 + 30 }
-    : { top: 60, bottom: 60, right: 60, left: 420 };
+    ? { top: 50, left: 40, right: 40, bottom: height + 30 }
+    : { top: 60, bottom: 60, right: 60, left: right + 48 };
   map.fitBounds(bounds, { padding, maxZoom: 16, duration: 700 });
 }
 
@@ -81,13 +88,27 @@ export function clearMap() {
   drawLines([]);
 }
 
-// Menggeser pusat peta agar tidak tertutup panel.
-export function setPanelPadding(active) {
+let padded = false;
+
+function applyPadding() {
   const padding = { top: 0, right: 0, bottom: 0, left: 0 };
-  if (active && isMobile()) padding.bottom = window.innerHeight * 0.5;
-  else if (active) padding.left = 370;
+  const { right, height } = panel.getBoundingClientRect();
+  if (padded && isMobile()) padding.bottom = height;
+  else if (padded) padding.left = right;
   map.setPadding(padding);
 }
+
+// Menggeser pusat peta agar tidak tertutup panel; mengikuti perubahan ukuran panel.
+export function setPanelPadding(active) {
+  padded = active;
+  applyPadding();
+}
+
+new ResizeObserver(() => {
+  publishPanelSize();
+  if (padded) applyPadding();
+}).observe(panel);
+publishPanelSize();
 
 // Marker bergerak halus; loop animasi berhenti sendiri saat sampai tujuan.
 export function createGlider(marker, onMove) {

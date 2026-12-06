@@ -1,6 +1,8 @@
 export const $ = (id) => document.getElementById(id);
 
-export const isMobile = () => window.innerWidth <= 720;
+// Layar sempit dan cukup tinggi memakai panel bawah (bottom sheet); selain itu panel samping.
+export const SHEET_QUERY = '(max-width: 900px) and (min-height: 501px)';
+export const isMobile = () => window.matchMedia(SHEET_QUERY).matches;
 
 export function el(tag, props = {}, ...children) {
   const node = Object.assign(document.createElement(tag), props);
