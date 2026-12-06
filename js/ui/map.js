@@ -27,7 +27,6 @@ ready.then(() => {
   });
 });
 
-// lines: [{ coords, color }]
 export async function drawLines(lines) {
   await ready;
   map.getSource('line').setData({
@@ -60,7 +59,6 @@ export const routeLine = (route) => route.line || route.points.map(toCoord);
 
 const panel = document.getElementById('panel');
 
-// Tinggi panel dipakai CSS (atribusi peta, crosshair) dan perhitungan padding.
 const publishPanelSize = () =>
   document.documentElement.style.setProperty('--panel-h', `${panel.offsetHeight}px`);
 
@@ -98,7 +96,6 @@ function applyPadding() {
   map.setPadding(padding);
 }
 
-// Menggeser pusat peta agar tidak tertutup panel; mengikuti perubahan ukuran panel.
 export function setPanelPadding(active) {
   padded = active;
   applyPadding();
@@ -110,7 +107,6 @@ new ResizeObserver(() => {
 }).observe(panel);
 publishPanelSize();
 
-// Marker bergerak halus; loop animasi berhenti sendiri saat sampai tujuan.
 export function createGlider(marker, onMove) {
   let frame = 0;
   return {

@@ -16,7 +16,6 @@ for (const button of document.querySelectorAll('[data-go]')) {
 }
 $('collapse').onclick = () => $('panel').classList.toggle('min');
 
-// Perjalanan yang terputus karena aplikasi ditutup disimpan sebagai DNF.
 function recover() {
   if (!recoverActiveRun()) return;
   toast('Perjalanan sebelumnya terputus, disimpan sebagai DNF.');
@@ -36,7 +35,6 @@ if (navigator.locks) {
   recover();
 }
 
-// Pusatkan peta ke posisi pengguna jika diizinkan.
 navigator.geolocation?.getCurrentPosition(
   ({ coords }) => {
     if (currentView() === 'home') {

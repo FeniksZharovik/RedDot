@@ -1,4 +1,4 @@
-// Sumber posisi dari GPS perangkat. Mengembalikan objek dengan now() dan stop().
+
 export function startGps(onFix, onError) {
   let wakeLock = null;
   let stopped = false;
@@ -10,7 +10,7 @@ export function startGps(onFix, onError) {
       if (stopped) lock.release();
       else wakeLock = lock;
     } catch {
-      // Opsional: perekaman tetap berjalan tanpa wake lock.
+
     }
   }
 

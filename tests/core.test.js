@@ -5,11 +5,9 @@ import { positionAt } from '../js/core/geo.js';
 import { rankRuns, sectorClass } from '../js/core/ranking.js';
 import { Tracker } from '../js/core/tracker.js';
 
-// Titik di garis khatulistiwa, `meters` ke timur dari asal.
 const point = (meters) => ({ lng: 113 + meters / 111195, lat: 0, name: '' });
 const fix = (second, meters, speed) => ({ ...point(meters), t: second * 1000, speed, acc: 5 });
 
-// plan: [[durasiDetik, meterPerDetik], ...]
 function drive(finishes, plan, { withSpeed = true } = {}) {
   const tracker = new Tracker(finishes.map(point), 0);
   let second = 0;

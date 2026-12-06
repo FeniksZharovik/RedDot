@@ -1,8 +1,7 @@
-// Firestore tidak menerima array di dalam array dan membatasi dokumen 1 MiB,
-// jadi garis rute dan jejak disimpan sebagai teks JSON.
+
+
 const MAX_TEXT = 900000;
 
-// Menipiskan titik sampai muat; titik pertama dan terakhir dipertahankan.
 function packPoints(points) {
   let kept = points;
   let text = JSON.stringify(kept);

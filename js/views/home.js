@@ -4,7 +4,6 @@ import { $, el, toast } from '../ui/dom.js';
 import { clearMap } from '../ui/map.js';
 import { navigate, registerView } from '../ui/router.js';
 
-// Rekomendasi rute berdasarkan kode yang diketik.
 function renderMatches() {
   const query = normalizeCode($('code').value);
   const matches = getRoutes()

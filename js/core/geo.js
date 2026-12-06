@@ -1,4 +1,4 @@
-// Semua koordinat berformat [lng, lat].
+
 const EARTH_RADIUS = 6371000;
 const RAD = Math.PI / 180;
 
@@ -15,7 +15,6 @@ export function lerp(a, b, u) {
   return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u];
 }
 
-// Jarak titik ke ruas a-b, agar checkpoint tidak terlewat saat melaju kencang.
 export function distanceToSegment(point, a, b) {
   const k = Math.cos(point[1] * RAD);
   const dx = (b[0] - a[0]) * k;
@@ -25,7 +24,6 @@ export function distanceToSegment(point, a, b) {
   return distance(point, lerp(a, b, Math.max(0, Math.min(1, projection))));
 }
 
-// Posisi pada waktu `ms` dari trace [[ms, lng, lat, kmh], ...].
 export function positionAt(trace, ms) {
   let low = 0;
   let high = trace.length - 1;

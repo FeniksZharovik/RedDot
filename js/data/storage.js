@@ -1,7 +1,7 @@
-// Penyimpanan lokal. Menjadi sumber data aplikasi, juga saat offline atau belum login.
+
 const KEY = 'reddot.v1';
 const ACTIVE_KEY = 'reddot.active';
-const LEGACY_KEY = 'pitwall.v1'; // nama proyek lama, agar data tidak hilang
+const LEGACY_KEY = 'pitwall.v1';
 const COLLECTIONS = ['routes', 'runs'];
 
 const emptyData = () => ({ routes: [], runs: [], deletedRuns: [], uid: null });
@@ -18,7 +18,6 @@ function load() {
 let data = load();
 const listeners = new Set();
 
-// Mengembalikan false jika penyimpanan penuh atau diblokir.
 function save() {
   try {
     localStorage.setItem(KEY, JSON.stringify(data));
@@ -28,7 +27,6 @@ function save() {
   }
 }
 
-// Dipanggil setiap ada perubahan yang perlu dikirim ke cloud.
 export function onLocalChange(listener) {
   listeners.add(listener);
 }
@@ -39,7 +37,6 @@ function saveAndNotify() {
   return saved;
 }
 
-// Run milik akun lain di perangkat ini tidak ditampilkan.
 const isVisible = (run) => !run.ownerId || run.ownerId === data.uid;
 
 export const getRoutes = () => data.routes;
@@ -60,13 +57,11 @@ export function addRun(run) {
 
 export function removeRun(id) {
   const run = data.runs.find((item) => item.id === id);
-  // Dicatat agar penghapusan juga sampai ke cloud, termasuk jika sedang offline.
+
   if (run?.ownerId) data.deletedRuns.push({ id, ownerId: run.ownerId });
   data.runs = data.runs.filter((item) => item.id !== id);
   return saveAndNotify();
 }
-
-// ---- Dipakai oleh sinkronisasi cloud ----
 
 export const getAll = () => data;
 
@@ -80,7 +75,6 @@ export function updateData(changes) {
   return save();
 }
 
-// Saat keluar akun, salinan yang sudah ada di cloud dibuang dari perangkat.
 export function signOutCleanup() {
   data.routes = data.routes.filter((route) => !route.synced);
   data.runs = data.runs.filter((run) => !run.synced);
@@ -88,14 +82,11 @@ export function signOutCleanup() {
   return save();
 }
 
-// ---- Perjalanan yang sedang direkam ----
-
-// Salinan perjalanan, untuk dijadikan DNF jika aplikasi ditutup.
 export function saveActiveRun(run) {
   try {
     localStorage.setItem(ACTIVE_KEY, JSON.stringify(run));
   } catch {
-    // Penyimpanan penuh: perekaman tetap berjalan.
+
   }
 }
 
@@ -103,11 +94,10 @@ export function clearActiveRun() {
   try {
     localStorage.removeItem(ACTIVE_KEY);
   } catch {
-    // Penyimpanan diblokir: tidak ada yang perlu dihapus.
+
   }
 }
 
-// Mengembalikan true jika ada perjalanan terputus yang disimpan sebagai DNF.
 export function recoverActiveRun() {
   try {
     const run = JSON.parse(localStorage.getItem(ACTIVE_KEY));
@@ -120,11 +110,8 @@ export function recoverActiveRun() {
   }
 }
 
-// ---- Ekspor / impor ----
-
 export const exportData = () => JSON.stringify({ routes: data.routes, runs: data.runs });
 
-// Menggabungkan data dari file; item dengan id yang sama dilewati.
 export function importData(json) {
   const incoming = JSON.parse(json);
   if (!COLLECTIONS.every((key) => Array.isArray(incoming[key]))) {

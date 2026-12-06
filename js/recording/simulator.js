@@ -1,11 +1,9 @@
 import { distance, lerp } from '../core/geo.js';
 
-const STOP_CHANCE = 0.012; // peluang berhenti per detik simulasi
+const STOP_CHANCE = 0.012;
 
-// Menyusuri `path` dengan kecepatan acak dan sesekali berhenti, agar hasil antar
-// simulasi bisa dibandingkan. `speedUp` = jumlah detik simulasi per detik nyata.
 export function startSimulator(path, speedUp, onFix, onEnd) {
-  const cruise = 6 + Math.random() * 8; // m/s
+  const cruise = 6 + Math.random() * 8;
   let speed = cruise;
   let position = path[0];
   let segment = 0;
@@ -57,7 +55,6 @@ export function startSimulator(path, speedUp, onFix, onEnd) {
     },
   };
 
-  // Dimulai setelah pemanggil menerima objek sumber.
   queueMicrotask(() => {
     if (stopped) return;
     emit(0, true);

@@ -21,7 +21,7 @@ import { navigate, registerView } from '../ui/router.js';
 const TRAIL_REDRAW_MS = 950;
 const HUD_REFRESH_MS = 100;
 const BACKUP_MS = 3000;
-// Dipegang selama merekam, agar tab lain tidak menganggap perjalanan ini terputus.
+
 export const RECORDING_LOCK = 'reddot-recording';
 
 let session = null;
@@ -62,7 +62,6 @@ function paintHud() {
   });
 }
 
-// Timer baru dimulai setelah posisi berada di titik START.
 function tryStart(fix) {
   const away = distance(toCoord(fix), toCoord(session.route.points[0]));
   const atStart = fix.acc <= TRACKING.MAX_ACCURACY && away <= TRACKING.RADIUS + fix.acc;
@@ -127,7 +126,6 @@ function backup() {
   if (session?.tracker && !session.tracker.done) saveActiveRun(buildRun());
 }
 
-// Dipanggil saat FINISH tercapai.
 function complete() {
   const { route } = session;
   const run = buildRun();
@@ -136,7 +134,6 @@ function complete() {
   navigate('compare', route);
 }
 
-// Dibatalkan dari dalam aplikasi: tidak disimpan.
 function abort(message) {
   const { route } = session;
   toast(message);

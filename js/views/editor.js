@@ -14,11 +14,10 @@ let draft = null;
 let searchTimer = 0;
 let searchAbort = null;
 let planTimer = 0;
-let planId = 0; // jawaban untuk susunan titik lama diabaikan
-let plan = null; // { options, points }
+let planId = 0;
+let plan = null;
 let chosen = 0;
 
-// Pilihan jalur: yang dipilih berwarna merah, alternatif abu-abu.
 function renderPlan() {
   const options = plan?.options ?? [];
   $('options').replaceChildren(
@@ -88,7 +87,6 @@ function render() {
     return listItem(pointLabel(i, Math.max(points.length, 2)), point.name, remove);
   });
 
-  // Slot kosong supaya jelas titik apa yang masih harus diisi.
   for (let i = points.length; i < 2; i++) {
     const row = listItem(pointLabel(i, 2), 'Ketuk peta atau cari alamat');
     row.classList.add('empty');
@@ -105,7 +103,6 @@ function addPoint({ lng, lat, name }) {
   render();
 }
 
-// Di HP: titik diambil dari crosshair, bukan dari ketukan, agar tidak terhalang jari dan panel.
 function addAtCrosshair() {
   const box = $('crosshair').getBoundingClientRect();
   const { lng, lat } = map.unproject([box.left + box.width / 2, box.top + box.height / 2]);

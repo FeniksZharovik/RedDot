@@ -1,4 +1,4 @@
-// Run yang selesai di atas, lalu diurutkan dari waktu terhitung tercepat.
+
 export function rankRuns(runs) {
   return [...runs].sort((a, b) => b.complete - a.complete || a.counted - b.counted);
 }
@@ -13,7 +13,6 @@ export function sectorStats(runs, sectorCount) {
   });
 }
 
-// Warna sektor ala F1.
 export function sectorClass(time, { best, average }) {
   if (time <= best) return 'purple';
   return time <= average ? 'green' : 'yellow';

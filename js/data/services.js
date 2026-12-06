@@ -2,7 +2,7 @@ import { SERVICES } from '../config.js';
 import { toCoord } from '../core/geo.js';
 
 const MAX_SNAP_METERS = 100;
-const ROUTING_GAP_MS = 1100; // server publik: maksimal 1 request per detik
+const ROUTING_GAP_MS = 1100;
 
 let nextRoutingAt = 0;
 
@@ -10,7 +10,6 @@ function placeName({ name, street, city, county, state }) {
   return [name || street, name && street, city || county, state].filter(Boolean).join(', ');
 }
 
-// Pencarian alamat (Photon). Panggil dengan debounce.
 export async function searchAddress(query, near, signal) {
   const params = new URLSearchParams({ q: query, limit: 5, lat: near.lat, lon: near.lng });
   const response = await fetch(`${SERVICES.SEARCH}?${params}`, { signal });
@@ -30,8 +29,6 @@ async function waitForRoutingSlot() {
   await new Promise((resolve) => setTimeout(resolve, wait));
 }
 
-// Jalur jalan dari OSRM, diurutkan dari yang tercepat. Alternatif hanya tersedia
-// untuk dua titik. Melempar error jika jalur tidak bisa dihitung.
 export async function fetchRoutes(coords) {
   await waitForRoutingSlot();
   const path = coords.map((c) => c.join(',')).join(';');
@@ -58,7 +55,6 @@ export async function fetchRoutes(coords) {
   };
 }
 
-// Rencana rute. Titik ditempelkan ke jalan terdekat agar radius checkpoint terjangkau.
 export async function planRoute(points) {
   const { options, waypoints } = await fetchRoutes(points.map(toCoord));
   return {

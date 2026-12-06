@@ -128,7 +128,7 @@ function enter(selected) {
   $('tower').replaceChildren(...ranked.map((run, i) => towerRow(run, i, ranked[0], stats)));
 
   drawPins(route.points);
-  // Digambar terbalik agar jejak tercepat berada paling atas.
+
   drawLines(
     ranked
       .slice(0, MAX_GHOSTS)

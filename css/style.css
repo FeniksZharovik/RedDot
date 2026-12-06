@@ -378,7 +378,6 @@ dd {
   transform: none;
 }
 
-/* Pembidik titik untuk HP: hanya tampil di layar edit pada mode panel bawah. */
 #crosshair,
 #addCenter {
   display: none;
@@ -410,7 +409,6 @@ dd {
   box-shadow: 0 4px 16px rgb(0 0 0 / 0.4);
 }
 
-/* Layar kecil dan tablet (768, 425, dan di bawahnya): panel bawah */
 @media (max-width: 900px) and (min-height: 501px) {
   #panel {
     top: auto;
@@ -428,7 +426,7 @@ dd {
     max-height: 46vh;
     max-height: 46dvh;
   }
-  /* Isi tetap rapi di tablet: kolom tengah maksimal 600px */
+
   #body {
     padding: 12px max(14px, calc((100% - 600px) / 2));
   }
@@ -441,7 +439,7 @@ dd {
   }
   input,
   select {
-    font-size: 16px; /* cegah zoom otomatis iOS */
+    font-size: 16px; 
   }
   .clock {
     font-size: clamp(36px, 11vw, 56px);
@@ -456,14 +454,13 @@ dd {
     right: 12px;
     max-width: none;
   }
-  /* Atribusi peta harus tetap terlihat, di atas panel */
+
   .maplibregl-ctrl-bottom-right,
   .maplibregl-ctrl-bottom-left {
     bottom: var(--panel-h, 0px);
   }
 }
 
-/* HP kecil: 425px ke bawah */
 @media (max-width: 425px) {
   #body {
     padding-top: 10px;
@@ -494,7 +491,6 @@ dd {
   }
 }
 
-/* HP posisi mendatar: panel samping yang ramping */
 @media (max-height: 500px) {
   #panel {
     top: 8px;

@@ -1,24 +1,22 @@
 import { TRACKING } from '../config.js';
 import { distance, distanceToSegment, toCoord } from './geo.js';
 
-// Total durasi penalti yang terjadi sebelum waktu `t`.
 function pausedBefore(pauses, t) {
   return pauses.reduce((sum, [from, to]) => sum + Math.max(0, Math.min(t, to) - from), 0);
 }
 
-// Merekam satu perjalanan. Waktu internal relatif terhadap `startTime` (ms).
 export class Tracker {
   constructor(points, startTime) {
-    this.points = points; // start, checkpoint..., finish
+    this.points = points;
     this.startTime = startTime;
-    this.splits = []; // waktu saat tiap titik dilewati
-    this.trace = []; // [t, lng, lat, kmh]
-    this.pauses = []; // [mulai, selesai]
+    this.splits = [];
+    this.trace = [];
+    this.pauses = [];
     this.distance = 0;
     this.maxKmh = 0;
     this.kmh = 0;
     this.lastMoveAt = 0;
-    this.anchor = null; // posisi terakhir saat bergerak
+    this.anchor = null;
     this.previous = null;
     this.endedAt = null;
   }
@@ -27,7 +25,6 @@ export class Tracker {
     return this.endedAt !== null;
   }
 
-  // fix: { t (epoch ms), lng, lat, speed (m/s atau null), acc (m) }
   add(fix) {
     if (this.done || fix.acc > TRACKING.MAX_ACCURACY) return false;
 
@@ -66,7 +63,6 @@ export class Tracker {
     this.endedAt = t;
   }
 
-  // Angka untuk tampilan langsung.
   snapshot(now) {
     const total = this.done ? this.endedAt : now - this.startTime;
     const stoppedSince = this.#stoppedSince(total);
@@ -85,8 +81,6 @@ export class Tracker {
     return marks.map((mark, i) => mark - (i ? marks[i - 1] : 0));
   }
 
-  // Hasil untuk disimpan. Sebelum finish(), `now` memberi hasil sementara (belum selesai)
-  // tanpa mengubah perekaman.
   result(now) {
     const total = this.done ? this.endedAt : now - this.startTime;
     const stoppedSince = this.#stoppedSince(total);
@@ -102,7 +96,7 @@ export class Tracker {
       distance: this.distance,
       maxKmh: this.maxKmh,
       sectors: this.sectorTimes(),
-      // Memakai waktu terhitung agar bisa langsung diputar sebagai "ghost".
+
       trace: this.trace.map(([t, lng, lat, kmh]) => [
         Math.round(counted(t)),
         Number(lng.toFixed(6)),
@@ -132,7 +126,6 @@ export class Tracker {
       return;
     }
 
-    // Jeda panjang tetapi posisi jauh berpindah berarti sinyal hilang, bukan berhenti.
     const signalLost =
       seconds * 1000 >= TRACKING.STOP_AFTER_MS && step / seconds >= TRACKING.STOP_SPEED * 2;
 
@@ -154,7 +147,6 @@ export class Tracker {
       const target = toCoord(this.points[index]);
       if (distanceToSegment(target, from, to) > TRACKING.RADIUS) break;
 
-      // Rute memutar (finish dekat start): jangan langsung finish saat baru mulai.
       const isLoopFinish =
         index === this.points.length - 1 &&
         distance(toCoord(this.points[0]), target) <= TRACKING.RADIUS * 2;

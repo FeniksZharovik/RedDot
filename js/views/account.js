@@ -15,7 +15,6 @@ const LOGIN_ERRORS = {
   'auth/operation-not-allowed': 'Login Google belum diaktifkan di Firebase.',
 };
 
-// Popup ditutup atau digantikan klik berikutnya: bukan kegagalan.
 const IGNORED_ERRORS = ['auth/popup-closed-by-user', 'auth/cancelled-popup-request'];
 
 function showStatus(text) {
@@ -27,7 +26,6 @@ function describeError(error) {
   return 'Belum tersinkron. Data aman di perangkat dan dicoba lagi nanti.';
 }
 
-// `onSynced` dipanggil setelah data lokal berubah karena akun atau cloud.
 export async function initAccount(onSynced) {
   const button = $('login');
   let cloud;
@@ -69,7 +67,7 @@ export async function initAccount(onSynced) {
   });
 
   button.onclick = async () => {
-    // Cegah klik ganda membuka dua permintaan login sekaligus.
+
     button.disabled = true;
     const wasSignedIn = Boolean(user);
     try {
@@ -82,7 +80,7 @@ export async function initAccount(onSynced) {
       onSynced();
     } catch (error) {
       console.error(error);
-      // Jika akun ternyata sudah masuk, jangan tampilkan pesan gagal.
+
       if (IGNORED_ERRORS.includes(error.code) || (!wasSignedIn && user)) return;
       toast(LOGIN_ERRORS[error.code] ?? `Gagal masuk (${error.code ?? error.message}).`);
     } finally {

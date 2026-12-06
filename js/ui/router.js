@@ -3,7 +3,6 @@ import { $ } from './dom.js';
 const views = new Map();
 let current = null;
 
-// Tiap view boleh punya enter(arg) dan leave().
 export function registerView(name, hooks) {
   views.set(name, hooks);
 }

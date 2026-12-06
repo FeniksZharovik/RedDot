@@ -1,9 +1,9 @@
 export const TRACKING = {
-  STOP_AFTER_MS: 5000, // diam lebih lama dari ini = penalti
-  STOP_SPEED: 0.8, // m/s (~3 km/jam), di bawah ini dianggap diam (noise GPS)
-  MAX_SPEED: 70, // m/s, di atas ini dianggap lompatan GPS
-  MAX_ACCURACY: 50, // m, fix yang lebih buruk diabaikan
-  RADIUS: 40, // m, radius start, checkpoint, dan finish
+  STOP_AFTER_MS: 5000,
+  STOP_SPEED: 0.8,
+  MAX_SPEED: 70,
+  MAX_ACCURACY: 50,
+  RADIUS: 40,
 };
 
 export const SERVICES = {
@@ -12,12 +12,11 @@ export const SERVICES = {
   ROUTING: 'https://routing.openstreetmap.de/routed-car/route/v1/driving/',
 };
 
-export const DEFAULT_CENTER = [113.7, -8.17]; // [lng, lat]
+export const DEFAULT_CENTER = [113.7, -8.17];
 export const RUN_COLORS = ['#a855f7', '#22c55e', '#facc15', '#38bdf8', '#fb923c', '#f472b6'];
 export const ACCENT = '#e10600';
 export const MUTED = '#8b93a7';
 
-// Konfigurasi web Firebase memang boleh publik; akses data dibatasi oleh Firestore Rules.
 export const FIREBASE_VERSION = '13.4.0';
 export const FIREBASE = {
   apiKey: 'AIzaSyDYj5sLQDEf78NsI0RnnQWkd2eaW2lz33g',

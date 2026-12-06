@@ -1,6 +1,5 @@
 export const $ = (id) => document.getElementById(id);
 
-// Layar sempit dan cukup tinggi memakai panel bawah (bottom sheet); selain itu panel samping.
 export const SHEET_QUERY = '(max-width: 900px) and (min-height: 501px)';
 export const isMobile = () => window.matchMedia(SHEET_QUERY).matches;
 
@@ -10,7 +9,6 @@ export function el(tag, props = {}, ...children) {
   return node;
 }
 
-// Baris daftar titik: label, nama, dan aksi opsional.
 export function listItem(label, name, ...actions) {
   return el(
     'li',

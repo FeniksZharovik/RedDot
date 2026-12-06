@@ -1,8 +1,7 @@
-// Menyamakan data lokal dengan cloud. `storage` dan `remote` disuntikkan agar bisa dites.
+
 export function createSync({ storage, remote, confirmShare }) {
   let queue = Promise.resolve();
 
-  // Operasi dijalankan berurutan supaya tidak saling menimpa.
   function enqueue(task) {
     const result = queue.then(task);
     queue = result.catch(() => {});
@@ -26,7 +25,6 @@ export function createSync({ storage, remote, confirmShare }) {
 
   const isPending = (uid) => (item) => !item.synced && (!item.ownerId || item.ownerId === uid);
 
-  // Rute terlihat oleh semua pengguna, jadi data yang dibuat sebelum login perlu izin dulu.
   function askAboutLocalRoutes() {
     const unowned = storage.getAll().routes.filter((r) => !r.ownerId && !r.synced && !r.private);
     if (!unowned.length || confirmShare(unowned.length)) return;
@@ -58,7 +56,7 @@ export function createSync({ storage, remote, confirmShare }) {
   }
 
   async function pull(uid) {
-    // Dicatat sebelum mengambil data: hanya item ini yang boleh dianggap terhapus.
+
     const syncedBefore = new Set(
       storage
         .getAll()
@@ -78,7 +76,7 @@ export function createSync({ storage, remote, confirmShare }) {
     storage.updateData({
       routes: merge(data.routes, routes),
       runs: merge(
-        // Dihapus di perangkat lain.
+
         data.runs.filter((run) => !syncedBefore.has(run.id) || remoteRunIds.has(run.id)),
         runs.filter((run) => !deleted.has(run.id)),
       ),
